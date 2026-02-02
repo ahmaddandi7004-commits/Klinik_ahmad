@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Transaksi</title>
+    <link rel="stylesheet" href="">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="glass-card">
+    <h2><i class="bi bi-pencil-square"></i> Edit Transaksi</h2>
+    
+    <div class="info-box">
+        <i class="bi bi-info-circle"></i> ID Transaksi: <strong>#{{ data.id_transaksi_ahmad }}</strong>
+    </div>
+    
+    <form method="POST">
+        <div class="form-group">
+            <label class="form-label" for="id_pasien_ahmad"><i class="bi bi-person-check"></i> Pasien</label>
+            <select id="id_pasien_ahmad" name="pasien" class="form-select" required>
+                <option value="">-- Pilih Pasien --</option>
+                {% for p in pasien %}
+                    <option value="{{ p.id_pasien_ahmad }}" {% if p.id_pasien_ahmad == data.id_pasien_ahmad %}selected{% endif %}>
+                        {{ p.nama_ahmad }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label" for="id_rawat_ahmad"><i class="bi bi-hospital"></i> Rawat Inap (Opsional)</label>
+            <select id="id_rawat_ahmad" name="rawat_inap" class="form-select">
+                <option value="">-- Pilih Rawat Inap --</option>
+                {% for r in rawat_inap %}
+                    <option value="{{ r.id_rawat_ahmad }}" {% if r.id_rawat_ahmad == data.id_rawat_ahmad %}selected{% endif %}>
+                        ID Rawat {{ r.id_rawat_ahmad }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-divider"></div>
+
+        <div class="form-group">
+            <label class="form-label" for="total_biaya_ahmad"><i class="bi bi-cash-coin"></i> Total Biaya (Rp)</label>
+            <input type="number" id="total_biaya_ahmad" name="total" class="form-control" step="0.01" 
+                   value="{{ data.total_biaya_ahmad }}" required>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label" for="status_pembayaran_ahmad"><i class="bi bi-credit-card"></i> Status Pembayaran</label>
+            <select id="status_pembayaran_ahmad" name="status" class="form-select" required>
+                <option value="Belum Bayar" {% if data.status_pembayaran_ahmad == 'Belum Bayar' %}selected{% endif %}>Belum Bayar</option>
+                <option value="Sudah Bayar" {% if data.status_pembayaran_ahmad == 'Sudah Bayar' %}selected{% endif %}>Sudah Bayar</option>
+                <option value="Lunas" {% if data.status_pembayaran_ahmad == 'Lunas' %}selected{% endif %}>Lunas</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label" for="tgl_ahmad"><i class="bi bi-calendar-event"></i> Tanggal Transaksi</label>
+            <input type="date" id="tgl_ahmad" name="tgl" class="form-control" 
+                   value="{{ data.tgl_ahmad }}" required>
+        </div>
+
+        <div class="form-divider"></div>
+
+        <div class="btn-container">
+            <button type="submit" class="btn-submit">
+                <i class="bi bi-check-circle"></i> Update
+            </button>
+            <a href="/" class="btn-back">
+                <i class="bi bi-arrow-left"></i> Kembali
+            </a>
+            <a href="/hapus/{{ data.id_transaksi_ahmad }}" class="btn-delete" onclick="return confirm('Yakin hapus data ini?')">
+                <i class="bi bi-trash"></i> Hapus
+            </a>
+        </div>
+    </form>
+</div>
+</body>
+</html>

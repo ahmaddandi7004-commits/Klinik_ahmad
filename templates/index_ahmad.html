@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Data Transaksi Rawat Inap ahmad</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="glass-card">
+    <h1 class="mb-4 text-center"> Data Rumah Sakit 🏥 <i class="bi bi-clipboard2-data"></i></h1>
+    <div class="mb-3 text-end">
+        <a href="/pasien" class="btn btn-success me-2"><i class="bi bi-person-lines-fill"></i> Data Pasien</a>
+        <a href="/tambah" class="btn btn-primary"><i class="bi bi-plus-circle"></i> Tambah Transaksi + </a>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nama Pasien</th>
+                    <th>Total Biaya</th>
+                    <th>Status Pembayaran</th>
+                    <th>Tanggal</th>
+                    <th class="text-center">Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for d in data %}
+                <tr>
+                    <td>{{ d.id_transaksi_ahmad }}</td>
+                    <td>{{ d.nama_ahmad }}</td>
+                    <td>Rp {{ "{:,.0f}".format(d.total_biaya_ahmad) }}</td>
+                    <td>
+                        {% if d.status_pembayaran_ahmad == "Lunas" %}
+                            <span class="badge badge-success">Lunas</span>
+                        {% else %}
+                            <span class="badge badge-warning">Belum Lunas</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ d.tgl_ahmad }}</td>
+                    <td class="text-center">
+                        <a href="/edit/{{ d.id_transaksi_ahmad }}" class="btn btn-secondary btn-sm"><i class="bi bi-pencil-square"></i> Edit</a>
+                        <a href="/hapus/{{ d.id_transaksi_ahmad }}" class="btn btn-danger btn-sm" onclick="return confirm('Yakin hapus data?')"><i class="bi bi-trash"></i> Hapus</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>
